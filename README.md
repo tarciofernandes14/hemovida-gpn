@@ -4,7 +4,7 @@ Projeto de Gerência de Processos de Negócio - HemoVida
 
 Projeto de Sistema de Informação Orientado a Processos de Negócio desenvolvido para a disciplina de **Gerência de Processos de Negócio** (Bacharelado em Sistemas de Informação — Ifes Campus Serra, 2026).
 
-* **Repositório GitHub:** [COLE_A_URL_DO_REPOSITORIO_AQUI]
+* **Repositório GitHub:** (https://github.com/tarciofernandes14/hemovida-gpn/blob/main/README.md)
 * **Protótipos de Tela (T1 a T10):** Disponíveis na Seção 6 do arquivo `relatorio.pdf`
 
 ## Integrantes
