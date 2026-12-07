@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_P1" targetNamespace="http://hemovida.ifes.edu.br/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:collaboration id="Collab_P1">
+    <bpmn:participant id="Part_DOA" name="Doador" processRef="Proc_DOA" />
+    <bpmn:participant id="Part_HEM" name="Hemocentro" processRef="Proc_HEM" />
+    <bpmn:messageFlow id="MF_P1_1" name="Solicitação de agendamento" sourceRef="P1_t1" targetRef="P1_hs" />
+    <bpmn:messageFlow id="MF_P1_2" name="Recusa e data de retorno" sourceRef="P1_he1" targetRef="P1_c2" />
+    <bpmn:messageFlow id="MF_P1_3" name="Confirmação de agendamento" sourceRef="P1_ht4" targetRef="P1_c1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proc_DOA" isExecutable="false">
+    <bpmn:eventBasedGateway id="P1_g1" name="" />
+    <bpmn:endEvent id="P1_e2" name="Aguarda data de retorno" />
+    <bpmn:intermediateCatchEvent id="P1_c1" name="Confirmação recebida">
+      <bpmn:messageEventDefinition id="P1_c1_md" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:manualTask id="P1_t2" name="Comparecer ou faltar na data agendada" />
+    <bpmn:endEvent id="P1_e1" name="Data agendada concluída" />
+    <bpmn:startEvent id="P1_s1" name="Decide doar" />
+    <bpmn:startEvent id="P1_s2" name="Convocação recebida (de P5)">
+      <bpmn:messageEventDefinition id="P1_s2_md" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="P1_t1" name="Solicitar agendamento [T1]" />
+    <bpmn:intermediateCatchEvent id="P1_c2" name="Recusa recebida">
+      <bpmn:messageEventDefinition id="P1_c2_md" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="SF_P1_3" sourceRef="P1_t1" targetRef="P1_g1" />
+    <bpmn:sequenceFlow id="SF_P1_4" sourceRef="P1_g1" targetRef="P1_c1" />
+    <bpmn:sequenceFlow id="SF_P1_5" sourceRef="P1_g1" targetRef="P1_c2" />
+    <bpmn:sequenceFlow id="SF_P1_6" sourceRef="P1_c2" targetRef="P1_e2" />
+    <bpmn:sequenceFlow id="SF_P1_7" sourceRef="P1_c1" targetRef="P1_t2" />
+    <bpmn:sequenceFlow id="SF_P1_8" sourceRef="P1_t2" targetRef="P1_e1" />
+    <bpmn:sequenceFlow id="SF_P1_2" sourceRef="P1_s1" targetRef="P1_t1" />
+    <bpmn:sequenceFlow id="SF_P1_1" sourceRef="P1_s2" targetRef="P1_t1" />
+  </bpmn:process>
+  <bpmn:process id="Proc_HEM" isExecutable="false">
+    <bpmn:laneSet id="LS_HEM">
+      <bpmn:lane id="Lane_HEM_0" name="Recepção">
+        <bpmn:flowNodeRef>P1_hs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_ht1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_hg1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_he1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_he3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_ht7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_hg2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_he2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_ht6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_ht5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_ht4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>P1_ht3</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="P1_hs" name="Solicitação recebida">
+      <bpmn:messageEventDefinition id="P1_hs_md" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="P1_ht1" name="Verificar intervalo mínimo e vaga" />
+    <bpmn:exclusiveGateway id="P1_hg1" name="Elegível e há vaga?" />
+    <bpmn:endEvent id="P1_he1" name="Informar recusa e data de retorno">
+      <bpmn:messageEventDefinition id="P1_he1_md" />
+    </bpmn:endEvent>
+    <bpmn:endEvent id="P1_he3" name="Falta registrada (pode reagendar)" />
+    <bpmn:serviceTask id="P1_ht7" name="Registrar falta e liberar vaga" />
+    <bpmn:exclusiveGateway id="P1_hg2" name="Compareceu?" />
+    <bpmn:endEvent id="P1_he2" name="Doador segue para triagem (P2)" />
+    <bpmn:userTask id="P1_ht6" name="Registrar comparecimento [T2]" />
+    <bpmn:intermediateCatchEvent id="P1_ht5" name="Data da doação">
+      <bpmn:timerEventDefinition id="P1_ht5_td" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sendTask id="P1_ht4" name="Enviar confirmação de agendamento" />
+    <bpmn:serviceTask id="P1_ht3" name="Reservar horário na agenda" />
+    <bpmn:sequenceFlow id="SF_P1_9" sourceRef="P1_hs" targetRef="P1_ht1" />
+    <bpmn:sequenceFlow id="SF_P1_10" sourceRef="P1_ht1" targetRef="P1_hg1" />
+    <bpmn:sequenceFlow id="SF_P1_11" name="Não" sourceRef="P1_hg1" targetRef="P1_he1" />
+    <bpmn:sequenceFlow id="SF_P1_12" name="Sim" sourceRef="P1_hg1" targetRef="P1_ht3" />
+    <bpmn:sequenceFlow id="SF_P1_19" sourceRef="P1_ht7" targetRef="P1_he3" />
+    <bpmn:sequenceFlow id="SF_P1_18" name="Não" sourceRef="P1_hg2" targetRef="P1_ht7" />
+    <bpmn:sequenceFlow id="SF_P1_16" sourceRef="P1_ht6" targetRef="P1_hg2" />
+    <bpmn:sequenceFlow id="SF_P1_17" name="Sim" sourceRef="P1_hg2" targetRef="P1_he2" />
+    <bpmn:sequenceFlow id="SF_P1_15" sourceRef="P1_ht5" targetRef="P1_ht6" />
+    <bpmn:sequenceFlow id="SF_P1_14" sourceRef="P1_ht4" targetRef="P1_ht5" />
+    <bpmn:sequenceFlow id="SF_P1_13" sourceRef="P1_ht3" targetRef="P1_ht4" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_P1">
+    <bpmndi:BPMNPlane id="Plane_P1" bpmnElement="Collab_P1">
+      <bpmndi:BPMNShape id="Part_DOA_di" bpmnElement="Part_DOA" isHorizontal="true">
+        <dc:Bounds x="158" y="84" width="1183" height="230" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_g1_di" bpmnElement="P1_g1">
+        <dc:Bounds x="444" y="227" width="44" height="44" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_e2_di" bpmnElement="P1_e2">
+        <dc:Bounds x="750" y="133" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="725" y="165" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_c1_di" bpmnElement="P1_c1">
+        <dc:Bounds x="750" y="233" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="698" y="276" width="63" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_t2_di" bpmnElement="P1_t2">
+        <dc:Bounds x="919" y="217" width="94" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_e1_di" bpmnElement="P1_e1">
+        <dc:Bounds x="1050" y="233" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1028" y="265" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_s1_di" bpmnElement="P1_s1">
+        <dc:Bounds x="224" y="233" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="210" y="265" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_s2_di" bpmnElement="P1_s2">
+        <dc:Bounds x="224" y="133" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="199" y="165" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_t1_di" bpmnElement="P1_t1">
+        <dc:Bounds x="283" y="217" width="94" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_c2_di" bpmnElement="P1_c2">
+        <dc:Bounds x="604" y="133" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="578" y="109" width="83" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SF_P1_1_di" bpmnElement="SF_P1_1">
+        <di:waypoint x="256" y="149" />
+        <di:waypoint x="330" y="149" />
+        <di:waypoint x="330" y="217" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_2_di" bpmnElement="SF_P1_2">
+        <di:waypoint x="256" y="249" />
+        <di:waypoint x="283" y="249" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_3_di" bpmnElement="SF_P1_3">
+        <di:waypoint x="377" y="249" />
+        <di:waypoint x="444" y="249" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_4_di" bpmnElement="SF_P1_4">
+        <di:waypoint x="488" y="249" />
+        <di:waypoint x="750" y="249" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_5_di" bpmnElement="SF_P1_5">
+        <di:waypoint x="466" y="227" />
+        <di:waypoint x="466" y="149" />
+        <di:waypoint x="604" y="149" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_6_di" bpmnElement="SF_P1_6">
+        <di:waypoint x="636" y="149" />
+        <di:waypoint x="750" y="149" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_7_di" bpmnElement="SF_P1_7">
+        <di:waypoint x="782" y="249" />
+        <di:waypoint x="919" y="249" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_8_di" bpmnElement="SF_P1_8">
+        <di:waypoint x="1013" y="249" />
+        <di:waypoint x="1050" y="249" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Part_HEM_di" bpmnElement="Part_HEM" isHorizontal="true">
+        <dc:Bounds x="158" y="390" width="1183" height="230" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_HEM_0_di" bpmnElement="Lane_HEM_0" isHorizontal="true">
+        <dc:Bounds x="186" y="390" width="1155" height="230" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_hs_di" bpmnElement="P1_hs">
+        <dc:Bounds x="314" y="539" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="303" y="571" width="54" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_ht1_di" bpmnElement="P1_ht1">
+        <dc:Bounds x="383" y="523" width="94" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_hg1_di" bpmnElement="P1_hg1" isMarkerVisible="true">
+        <dc:Bounds x="508" y="533" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="498" y="577" width="64" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_he1_di" bpmnElement="P1_he1">
+        <dc:Bounds x="614" y="439" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="587" y="471" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_he3_di" bpmnElement="P1_he3">
+        <dc:Bounds x="1264" y="439" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1237" y="471" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_ht7_di" bpmnElement="P1_ht7">
+        <dc:Bounds x="1133" y="423" width="94" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_hg2_di" bpmnElement="P1_hg2" isMarkerVisible="true">
+        <dc:Bounds x="1068" y="533" width="44" height="44" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1055" y="577" width="70" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_he2_di" bpmnElement="P1_he2">
+        <dc:Bounds x="1184" y="539" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1157" y="571" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_ht6_di" bpmnElement="P1_ht6">
+        <dc:Bounds x="943" y="523" width="94" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_ht5_di" bpmnElement="P1_ht5">
+        <dc:Bounds x="874" y="539" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="851" y="571" width="78" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_ht4_di" bpmnElement="P1_ht4">
+        <dc:Bounds x="723" y="523" width="94" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P1_ht3_di" bpmnElement="P1_ht3">
+        <dc:Bounds x="593" y="523" width="94" height="64" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SF_P1_9_di" bpmnElement="SF_P1_9">
+        <di:waypoint x="346" y="555" />
+        <di:waypoint x="383" y="555" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_10_di" bpmnElement="SF_P1_10">
+        <di:waypoint x="477" y="555" />
+        <di:waypoint x="508" y="555" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_11_di" bpmnElement="SF_P1_11">
+        <di:waypoint x="530" y="533" />
+        <di:waypoint x="530" y="455" />
+        <di:waypoint x="614" y="455" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="535" y="484" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_12_di" bpmnElement="SF_P1_12">
+        <di:waypoint x="552" y="555" />
+        <di:waypoint x="593" y="555" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="563" y="530" width="19" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_13_di" bpmnElement="SF_P1_13">
+        <di:waypoint x="687" y="555" />
+        <di:waypoint x="723" y="555" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_14_di" bpmnElement="SF_P1_14">
+        <di:waypoint x="817" y="555" />
+        <di:waypoint x="874" y="555" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_15_di" bpmnElement="SF_P1_15">
+        <di:waypoint x="906" y="555" />
+        <di:waypoint x="943" y="555" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_16_di" bpmnElement="SF_P1_16">
+        <di:waypoint x="1037" y="555" />
+        <di:waypoint x="1068" y="555" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_17_di" bpmnElement="SF_P1_17">
+        <di:waypoint x="1112" y="555" />
+        <di:waypoint x="1184" y="555" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1139" y="530" width="19" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_18_di" bpmnElement="SF_P1_18">
+        <di:waypoint x="1090" y="533" />
+        <di:waypoint x="1090" y="455" />
+        <di:waypoint x="1133" y="455" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1095" y="484" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_P1_19_di" bpmnElement="SF_P1_19">
+        <di:waypoint x="1227" y="455" />
+        <di:waypoint x="1264" y="455" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_P1_1_di" bpmnElement="MF_P1_1">
+        <di:waypoint x="330" y="281" />
+        <di:waypoint x="330" y="539" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="335" y="400" width="69" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_P1_2_di" bpmnElement="MF_P1_2">
+        <di:waypoint x="620" y="443" />
+        <di:waypoint x="620" y="165" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="536" y="276" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_P1_3_di" bpmnElement="MF_P1_3">
+        <di:waypoint x="766" y="523" />
+        <di:waypoint x="766" y="265" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="771" y="400" width="78" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

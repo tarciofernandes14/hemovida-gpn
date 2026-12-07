@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_COLAB" targetNamespace="http://hemovida.ifes.edu.br/bpmn" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.33.1">
+  <bpmn:collaboration id="Collab_COLAB">
+    <bpmn:participant id="Part_DOA" name="Doador" />
+    <bpmn:participant id="Part_HEM" name="Hemocentro" processRef="Proc_HEM" />
+    <bpmn:participant id="Part_LAB" name="Laboratório" />
+    <bpmn:participant id="Part_HOS" name="Hospital" />
+    <bpmn:messageFlow id="MF_COLAB_1" name="Solicitação de agendamento" sourceRef="Part_DOA" targetRef="COLAB_P1" />
+    <bpmn:messageFlow id="MF_COLAB_2" name="Confirmação de agendamento" sourceRef="COLAB_P1" targetRef="Part_DOA" />
+    <bpmn:messageFlow id="MF_COLAB_3" name="Resultado da triagem" sourceRef="COLAB_P2" targetRef="Part_DOA" />
+    <bpmn:messageFlow id="MF_COLAB_4" name="Bolsa e amostras para análise" sourceRef="COLAB_P4" targetRef="Part_LAB" />
+    <bpmn:messageFlow id="MF_COLAB_5" name="Resultado dos exames" sourceRef="Part_LAB" targetRef="COLAB_P4" />
+    <bpmn:messageFlow id="MF_COLAB_6" name="Notificação de resultado alterado" sourceRef="COLAB_P4" targetRef="Part_DOA" />
+    <bpmn:messageFlow id="MF_COLAB_7" name="Convocação por estoque crítico" sourceRef="COLAB_P5" targetRef="Part_DOA" />
+    <bpmn:messageFlow id="MF_COLAB_8" name="Requisição de hemocomponentes" sourceRef="Part_HOS" targetRef="COLAB_P6" />
+    <bpmn:messageFlow id="MF_COLAB_9" name="Confirmação ou indisponibilidade" sourceRef="COLAB_P6" targetRef="Part_HOS" />
+    <bpmn:messageFlow id="MF_COLAB_10" name="Entrega dos hemocomponentes" sourceRef="COLAB_P6" targetRef="Part_HOS" />
+    <bpmn:messageFlow id="MF_COLAB_11" name="Confirmação de recebimento" sourceRef="Part_HOS" targetRef="COLAB_P6" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proc_HEM" isExecutable="false">
+    <bpmn:laneSet id="LS_HEM">
+      <bpmn:lane id="Lane_HEM_4" name="Estoque">
+        <bpmn:flowNodeRef>COLAB_P5</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COLAB_P6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COLAB_en</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_HEM_3" name="Responsável técnico">
+        <bpmn:flowNodeRef>COLAB_P4</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_HEM_2" name="Enfermagem">
+        <bpmn:flowNodeRef>COLAB_P3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_HEM_1" name="Triagem">
+        <bpmn:flowNodeRef>COLAB_P2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_HEM_0" name="Recepção">
+        <bpmn:flowNodeRef>COLAB_P1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>COLAB_st</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:callActivity id="COLAB_P1" name="P1 Agendamento da doação">
+      <bpmn:incoming>SF_COLAB_1</bpmn:incoming>
+      <bpmn:outgoing>SF_COLAB_2</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:startEvent id="COLAB_st" name="Início" />
+    <bpmn:callActivity id="COLAB_P2" name="P2 Triagem clínica">
+      <bpmn:incoming>SF_COLAB_2</bpmn:incoming>
+      <bpmn:outgoing>SF_COLAB_3</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="COLAB_P3" name="P3 Coleta de sangue">
+      <bpmn:incoming>SF_COLAB_3</bpmn:incoming>
+      <bpmn:outgoing>SF_COLAB_4</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="COLAB_P4" name="P4 Análise laboratorial">
+      <bpmn:incoming>SF_COLAB_4</bpmn:incoming>
+      <bpmn:outgoing>SF_COLAB_5</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="COLAB_P5" name="P5 Estoque e convocação">
+      <bpmn:incoming>SF_COLAB_5</bpmn:incoming>
+      <bpmn:outgoing>SF_COLAB_6</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="COLAB_P6" name="P6 Requisição e distribuição">
+      <bpmn:incoming>SF_COLAB_6</bpmn:incoming>
+      <bpmn:outgoing>SF_COLAB_7</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="COLAB_en" name="Requisição atendida" />
+    <bpmn:sequenceFlow id="SF_COLAB_1" sourceRef="COLAB_st" targetRef="COLAB_P1" />
+    <bpmn:sequenceFlow id="SF_COLAB_2" sourceRef="COLAB_P1" targetRef="COLAB_P2" />
+    <bpmn:sequenceFlow id="SF_COLAB_3" sourceRef="COLAB_P2" targetRef="COLAB_P3" />
+    <bpmn:sequenceFlow id="SF_COLAB_4" sourceRef="COLAB_P3" targetRef="COLAB_P4" />
+    <bpmn:sequenceFlow id="SF_COLAB_5" sourceRef="COLAB_P4" targetRef="COLAB_P5" />
+    <bpmn:sequenceFlow id="SF_COLAB_6" sourceRef="COLAB_P5" targetRef="COLAB_P6" />
+    <bpmn:sequenceFlow id="SF_COLAB_7" sourceRef="COLAB_P6" targetRef="COLAB_en" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_COLAB">
+    <bpmndi:BPMNPlane id="Plane_COLAB" bpmnElement="Collab_COLAB">
+      <bpmndi:BPMNShape id="Part_HEM_di" bpmnElement="Part_HEM" isHorizontal="true">
+        <dc:Bounds x="158" y="190" width="1043" height="530" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_HEM_4_di" bpmnElement="Lane_HEM_4" isHorizontal="true">
+        <dc:Bounds x="186" y="610" width="1015" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_HEM_3_di" bpmnElement="Lane_HEM_3" isHorizontal="true">
+        <dc:Bounds x="186" y="510" width="1015" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_HEM_2_di" bpmnElement="Lane_HEM_2" isHorizontal="true">
+        <dc:Bounds x="186" y="410" width="1015" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_HEM_1_di" bpmnElement="Lane_HEM_1" isHorizontal="true">
+        <dc:Bounds x="186" y="300" width="1015" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_HEM_0_di" bpmnElement="Lane_HEM_0" isHorizontal="true">
+        <dc:Bounds x="186" y="190" width="1015" height="110" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1sq9r03_di" bpmnElement="COLAB_P1">
+        <dc:Bounds x="328" y="206" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COLAB_st_di" bpmnElement="COLAB_st">
+        <dc:Bounds x="244" y="230" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="247" y="262" width="27" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0kamx2m_di" bpmnElement="COLAB_P2">
+        <dc:Bounds x="440" y="314" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1a6xogq_di" bpmnElement="COLAB_P3">
+        <dc:Bounds x="552" y="420" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ncqc0i_di" bpmnElement="COLAB_P4">
+        <dc:Bounds x="664" y="524" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0w2iue0_di" bpmnElement="COLAB_P5">
+        <dc:Bounds x="776" y="630" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0cb2rs1_di" bpmnElement="COLAB_P6">
+        <dc:Bounds x="932" y="630" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="COLAB_en_di" bpmnElement="COLAB_en">
+        <dc:Bounds x="1114" y="640" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1103" y="672" width="55" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SF_COLAB_1_di" bpmnElement="SF_COLAB_1">
+        <di:waypoint x="276" y="246" />
+        <di:waypoint x="328" y="246" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_COLAB_2_di" bpmnElement="SF_COLAB_2">
+        <di:waypoint x="428" y="232" />
+        <di:waypoint x="490" y="232" />
+        <di:waypoint x="490" y="314" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_COLAB_3_di" bpmnElement="SF_COLAB_3">
+        <di:waypoint x="540" y="340" />
+        <di:waypoint x="602" y="340" />
+        <di:waypoint x="602" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_COLAB_4_di" bpmnElement="SF_COLAB_4">
+        <di:waypoint x="652" y="446" />
+        <di:waypoint x="714" y="446" />
+        <di:waypoint x="714" y="524" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_COLAB_5_di" bpmnElement="SF_COLAB_5">
+        <di:waypoint x="764" y="550" />
+        <di:waypoint x="826" y="550" />
+        <di:waypoint x="826" y="630" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_COLAB_6_di" bpmnElement="SF_COLAB_6">
+        <di:waypoint x="876" y="656" />
+        <di:waypoint x="932" y="656" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SF_COLAB_7_di" bpmnElement="SF_COLAB_7">
+        <di:waypoint x="1032" y="656" />
+        <di:waypoint x="1114" y="656" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Part_DOA_di" bpmnElement="Part_DOA" isHorizontal="true">
+        <dc:Bounds x="158" y="80" width="1043" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Part_HOS_di" bpmnElement="Part_HOS" isHorizontal="true">
+        <dc:Bounds x="870" y="810" width="510" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Part_LAB_di" bpmnElement="Part_LAB" isHorizontal="true">
+        <dc:Bounds x="560" y="810" width="268" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MF_COLAB_1_di" bpmnElement="MF_COLAB_1">
+        <di:waypoint x="348" y="120" />
+        <di:waypoint x="348" y="206" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="275" y="139" width="69" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_COLAB_2_di" bpmnElement="MF_COLAB_2">
+        <di:waypoint x="408" y="206" />
+        <di:waypoint x="408" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="411" y="144" width="78" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_COLAB_3_di" bpmnElement="MF_COLAB_3">
+        <di:waypoint x="520" y="314" />
+        <di:waypoint x="520" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="527" y="222" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_COLAB_4_di" bpmnElement="MF_COLAB_4">
+        <di:waypoint x="680" y="604" />
+        <di:waypoint x="680" y="810" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="587" y="732" width="85" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_COLAB_5_di" bpmnElement="MF_COLAB_5">
+        <di:waypoint x="706" y="810" />
+        <di:waypoint x="706" y="604" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="704" y="732" width="71" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_COLAB_6_di" bpmnElement="MF_COLAB_6">
+        <di:waypoint x="748" y="524" />
+        <di:waypoint x="748" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="655" y="340" width="89" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_COLAB_7_di" bpmnElement="MF_COLAB_7">
+        <di:waypoint x="860" y="630" />
+        <di:waypoint x="860" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="869" y="351" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_COLAB_8_di" bpmnElement="MF_COLAB_8">
+        <di:waypoint x="946" y="810" />
+        <di:waypoint x="946" y="710" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="774" y="728" width="171" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_COLAB_9_di" bpmnElement="MF_COLAB_9">
+        <di:waypoint x="970" y="710" />
+        <di:waypoint x="970" y="810" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="807" y="769" width="186" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_COLAB_10_di" bpmnElement="MF_COLAB_10">
+        <di:waypoint x="994" y="710" />
+        <di:waypoint x="994" y="810" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="979" y="737" width="181" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MF_COLAB_11_di" bpmnElement="MF_COLAB_11">
+        <di:waypoint x="1018" y="810" />
+        <di:waypoint x="1018" y="710" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1025" y="778" width="149" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
